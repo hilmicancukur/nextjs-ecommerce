@@ -2,10 +2,19 @@
 import Image from "next/image";
 import axios from "axios";
 import ProductCard from "@/components/product-card";
+import { adminDb } from "@/lib/firebase/nodeApp";
 
 export default async function Home() {
-  const res = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/api/products?limit=6`)
-  const {data: products } = res;
+  /* const res = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/api/products?limit=6`)
+  const {data: products } = res; */
+  const productsSnapshot = await adminDb
+    .collection("products")
+    .limit(6)
+    .get();
+  const products = productsSnapshot.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
 
   return (
     <>

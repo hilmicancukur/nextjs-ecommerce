@@ -1,11 +1,15 @@
 import axios from "axios";
 /* import SetProducts from "@/components/set-products"; */
 import ProductCard from "@/components/product-card";
+import { adminDb } from "@/lib/firebase/nodeApp";
 
 export default async function Products() {
 
-  const res = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/api/products`);
-  const products = res.data;
+  /* const res = await axios.get(`/api/products`);
+  const products = res.data; */
+
+  const snapshot = await adminDb.collection("products").get();
+  const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
 
   return (
     <>

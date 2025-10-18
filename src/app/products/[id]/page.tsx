@@ -4,6 +4,7 @@ import axios from "axios";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Heart, ShoppingCart } from "lucide-react";
+import { adminDb } from "@/lib/firebase/nodeApp";
 
 export default async function Products({ params }: { params: { id: string } }) {
   const { id: paramsId } = await params;
@@ -12,8 +13,16 @@ export default async function Products({ params }: { params: { id: string } }) {
   }
 
   try {
-    const res = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/api/products/${paramsId}`);
-    const product = res.data;
+    /* const res = await axios.get(`/api/products/${paramsId}`);
+    const product = res.data; */
+    const doc = await adminDb.collection("products").doc(paramsId).get();
+    const product = { 
+      id: doc.id,
+      image: doc.data()?.image,
+      name: doc.data()?.name,
+      price: doc.data()?.price,
+      description: doc.data()?.description,
+    }
     return (
       <>
         <section className="">
