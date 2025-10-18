@@ -17,7 +17,7 @@ Tüm istekler axios ile atıldı api/... endpointi altında topladım istekleri.
 Sepet ve wishlist contextapi ile yönetildi. Eğer kullanıcı login olursa kullanıcının sepeti ile quest olarak oluşturduğumuz sepet mergelenip user cart collectionu güncellendi.
 wishlist ve cart işlemleri cookie üzerine yazılıyor. Checkoutta yapılacak işlem için api/orders enpointide hazırlandı çalışıyor. ui tarafı yapılmadı. Sepete ekleme ve favorilere ekleme bölümleri için uyuşmazlıklar kontrol edilecek. ui eksiklikler devam edilecek.
 
-Şu anda tüm enpointler hazır. Eksik kısımlar devam edilecek
+Şu anda tüm enpointler hazır.
 
 ## Doküman Linkleri
 
